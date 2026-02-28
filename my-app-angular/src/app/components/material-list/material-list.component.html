@@ -1,0 +1,26 @@
+<div class="page-container">
+
+
+  <div class="material-list">
+    <div *ngFor="let m of materials" class="material-card">
+      <div class="card-content">
+        <h4>{{m.title}}</h4>
+        <p class="meta">{{m.course_code}} - {{m.course_name}}</p>
+        <p class="meta">Professor: {{m.professor}} - {{m.semester}}</p>
+        <p class="description">Description: {{m.description}}</p>
+        <small class="card-author">By: {{m.posted_by_user.email}}</small>
+      </div>
+      <div class="card-actions">
+        <a [href]="m.url" target="_blank" class="btn btn-view">View</a>
+
+        <ng-container *ngIf="m.posted_by === currentUserId || m.posted_by_user?.id === currentUserId">
+          <a class="btn btn-view" [routerLink]="['/material', m.id, 'edit']">Edit</a>
+          <button class="btn btn-danger" (click)="deleteMaterial(m.id)">Delete</button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
